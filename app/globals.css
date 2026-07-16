@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    /* 은은한 파티 컨페티 느낌의 배경 (radial dot 패턴) */
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(255, 122, 107, 0.08) 0, transparent 25%),
+      radial-gradient(circle at 85% 10%, rgba(255, 209, 102, 0.07) 0, transparent 25%),
+      radial-gradient(circle at 70% 85%, rgba(94, 234, 212, 0.06) 0, transparent 25%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  /* 통통 튀는 메인 버튼 */
+  .btn-chunky {
+    @apply font-display rounded-2xl px-6 py-3 shadow-chunky transition
+      active:translate-y-1 active:shadow-none
+      disabled:opacity-40 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply btn-chunky bg-party-coral text-ink-950 hover:brightness-110;
+  }
+  .btn-secondary {
+    @apply btn-chunky bg-ink-800 text-slate-100 hover:bg-ink-700;
+  }
+  .card {
+    @apply bg-ink-900 border border-ink-800 rounded-3xl shadow-card;
+  }
+  .input-party {
+    @apply w-full rounded-2xl bg-ink-800 border-2 border-ink-700 px-4 py-3
+      text-slate-100 placeholder:text-slate-500 outline-none
+      focus:border-party-yellow transition;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
